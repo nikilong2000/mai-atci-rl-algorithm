@@ -3,7 +3,11 @@ import torch
 
 # --- General ---
 ENV_NAME = "CartPole-v1"
-DEVICE = torch.device("cuda" if torch.cuda.is_available() else "cpu")
+DEVICE = torch.device(
+    "mps"
+    if torch.backends.mps.is_available()
+    else ("cuda" if torch.cuda.is_available() else "cpu")
+)
 SEED = 42
 NUM_EPISODES = 300  # Number of episodes to train for
 MAX_STEPS_PER_EPISODE = 500  # Max steps before truncating episode

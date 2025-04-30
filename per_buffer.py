@@ -124,7 +124,7 @@ class PrioritizedReplayBuffer:
             (idx, p, data) = self.tree.get(s)
 
             if (
-                data is 0
+                data == 0
             ):  # Should not happen if buffer is full enough, but handle anyway
                 # Resample if we hit an empty spot (can happen during early stages)
                 s_retry = random.uniform(0, self.tree.total())
