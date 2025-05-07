@@ -3,14 +3,16 @@ import torch
 import torch.nn as nn
 import torch.optim as optim
 import torch.nn.functional as F
-import numpy as np
 import random
 import os
+import datetime
+import glob
 
 from network import QNetwork
 from replay_buffer import ReplayBuffer
 from per_buffer import PrioritizedReplayBuffer
 from config import (
+    ENV_NAME,
     DEVICE,
     GAMMA,
     LR,
@@ -158,13 +160,27 @@ class DQNAgent:
         if self.learn_step_counter % TARGET_UPDATE_FREQ == 0:
             self.target_network.load_state_dict(self.q_network.state_dict())
 
+    # Ensure 'import datetime' is present at the top of your dqn_agent.py file.
+    # Also, ensure 'ENV_NAME' and 'DEVICE' are imported from your 'config' module.
+    # e.g.:
+    # import datetime
+    # from config import ENV_NAME, DEVICE
+
     def save_model(self, directory="models", filename="dqn_agent"):
         """Saves the state dictionaries of the policy and target networks."""
-        if not os.path.exists(directory):
-            os.makedirs(directory)
+        # ENV_NAME and DEVICE are used here, ensure they are accessible (e.g., from config import)
+        env_specific_dir = os.path.join(directory, ENV_NAME)
+        os.makedirs(env_specific_dir, exist_ok=True)  # Create dir if it doesn't exist
 
-        policy_net_path = os.path.join(directory, f"{filename}_policy.pth")
-        target_net_path = os.path.join(directory, f"{filename}_target.pth")
+        timestamp = datetime.datetime.now().strftime("%Y%m%d%H%M%S")
+        filename_with_timestamp = f"{timestamp}_{filename}"
+
+        policy_net_path = os.path.join(
+            env_specific_dir, f"{filename_with_timestamp}_policy.pth"
+        )
+        target_net_path = os.path.join(
+            env_specific_dir, f"{filename_with_timestamp}_target.pth"
+        )
 
         torch.save(self.q_network.state_dict(), policy_net_path)
         torch.save(self.target_network.state_dict(), target_net_path)
@@ -172,8 +188,20 @@ class DQNAgent:
 
     def load_model(self, directory="models", filename="dqn_agent"):
         """Loads the state dictionaries into the policy and target networks."""
-        policy_net_path = os.path.join(directory, f"{filename}_policy.pth")
-        target_net_path = os.path.join(directory, f"{filename}_target.pth")
+        env_specific_dir = os.path.join(directory, ENV_NAME)
+
+        policy_files = glob.glob(
+            os.path.join(env_specific_dir, f"*_{filename}_policy.pth")
+        )
+        target_files = glob.glob(
+            os.path.join(env_specific_dir, f"*_{filename}_target.pth")
+        )
+        print(f"Found policy files: {policy_files}")
+        print(f"Found target files: {target_files}")
+
+        # Pick the most recent match (or first if timestamps not ordered)
+        policy_net_path = policy_files[-1] if policy_files else ""
+        target_net_path = target_files[-1] if target_files else ""
 
         if os.path.exists(policy_net_path) and os.path.exists(target_net_path):
             self.q_network.load_state_dict(
@@ -186,4 +214,15 @@ class DQNAgent:
             self.target_network.eval()  # Set to evaluation mode
             print(f"Model loaded: {policy_net_path} and {target_net_path}")
         else:
-            print(f"No model found at {policy_net_path} or {target_net_path}")
+            if not os.path.exists(env_specific_dir):
+                print(f"Model directory {env_specific_dir} does not exist.")
+            else:
+                print(
+                    f"Could not find model files in {env_specific_dir} with stem '{filename}'."
+                )
+                print(
+                    f"  Expected policy network at: {policy_net_path} (Found: {os.path.exists(policy_net_path)})"
+                )
+                print(
+                    f"  Expected target network at: {target_net_path} (Found: {os.path.exists(target_net_path)})"
+                )

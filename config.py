@@ -2,7 +2,8 @@
 import torch
 
 # --- General ---
-ENV_NAME = "MountainCar-v0"  # CHANGED Environment Name
+# ENV_NAME = "CartPole-v1"  # not really working with current per implementation
+ENV_NAME = "MountainCar-v0"
 DEVICE = torch.device("cuda" if torch.cuda.is_available() else "cpu")
 SEED = 42
 RENDER = False
@@ -11,31 +12,7 @@ NUM_EPISODES = 5000  # INCREASED episodes (adjust as needed)
 MAX_STEPS_PER_EPISODE = 200  # Default for MountainCar-v0 is 200, usually no need to set explicitly unless overriding
 LOG_INTERVAL = 50  # ADJUSTED log interval
 
-# ### OLD START
-# # --- DQN Agent ---
-# GAMMA = 0.99
-# LR = 1e-3                 # May need tuning (1e-3 or 5e-4 are common starts)
-# TARGET_UPDATE_FREQ = 100  # Update target network every N *learning steps* (keep similar)
-# BATCH_SIZE = 64
-# LEARNING_STARTS = 1000    # Keep similar start threshold
-# EPSILON_START = 1.0
-# EPSILON_END = 0.05        # Can try slightly higher like 0.1 if it gets stuck
-# # Decay over more total steps due to potentially longer episodes / more episodes needed
-# EPSILON_DECAY_STEPS = 100000 # ADJUSTED (e.g., ~1000 eps * ~150 steps/ep = 150k steps total -> decay over reasonable portion)
-
-# # --- Replay Buffer ---
-# BUFFER_CAPACITY = 100000   # INCREASED buffer size might help with sparse rewards
-
-# # --- Prioritized Experience Replay (PER) ---
-# USE_PER = True # Set this in main.py
-# PER_ALPHA = 0.6
-# PER_BETA_START = 0.4
-# # Anneal beta over a similar timeframe as epsilon decay
-# PER_BETA_FRAMES = 100000   # ADJUSTED to match epsilon decay steps
-# PER_EPSILON = 1e-5
-# ### OLD END
-
-### SET2 NEW
+### WORKING SET
 # --- DQN Agent ---
 GAMMA = 0.99
 LR = 5e-4  # Keep decreased LR
