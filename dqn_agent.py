@@ -5,6 +5,7 @@ import torch.optim as optim
 import torch.nn.functional as F
 import numpy as np
 import random
+import os
 
 from network import QNetwork
 from replay_buffer import ReplayBuffer
@@ -47,7 +48,7 @@ class DQNAgent:
                 BUFFER_CAPACITY,
                 alpha=PER_ALPHA,
                 beta_start=PER_BETA_START,
-                beta_frames=PER_BETA_FRAMES * BATCH_SIZE,
+                beta_frames=PER_BETA_FRAMES,
             )  # Adjust beta_frames based on learning steps
         else:
             self.buffer = ReplayBuffer(BUFFER_CAPACITY)
@@ -156,3 +157,33 @@ class DQNAgent:
         self.learn_step_counter += 1
         if self.learn_step_counter % TARGET_UPDATE_FREQ == 0:
             self.target_network.load_state_dict(self.q_network.state_dict())
+
+    def save_model(self, directory="models", filename="dqn_agent"):
+        """Saves the state dictionaries of the policy and target networks."""
+        if not os.path.exists(directory):
+            os.makedirs(directory)
+
+        policy_net_path = os.path.join(directory, f"{filename}_policy.pth")
+        target_net_path = os.path.join(directory, f"{filename}_target.pth")
+
+        torch.save(self.q_network.state_dict(), policy_net_path)
+        torch.save(self.target_network.state_dict(), target_net_path)
+        print(f"Model saved: {policy_net_path} and {target_net_path}")
+
+    def load_model(self, directory="models", filename="dqn_agent"):
+        """Loads the state dictionaries into the policy and target networks."""
+        policy_net_path = os.path.join(directory, f"{filename}_policy.pth")
+        target_net_path = os.path.join(directory, f"{filename}_target.pth")
+
+        if os.path.exists(policy_net_path) and os.path.exists(target_net_path):
+            self.q_network.load_state_dict(
+                torch.load(policy_net_path, map_location=DEVICE)
+            )
+            self.target_network.load_state_dict(
+                torch.load(target_net_path, map_location=DEVICE)
+            )
+            self.q_network.eval()  # Set to evaluation mode
+            self.target_network.eval()  # Set to evaluation mode
+            print(f"Model loaded: {policy_net_path} and {target_net_path}")
+        else:
+            print(f"No model found at {policy_net_path} or {target_net_path}")
