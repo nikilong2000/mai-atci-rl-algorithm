@@ -3,3 +3,6 @@ numpy
 gymnasium
 matplotlib
 ale-py
+gymnasium[box2d]
+gymnasium[classic-control]
+tabulate

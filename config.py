@@ -2,8 +2,9 @@
 import torch
 
 # --- General ---
-# ENV_NAME = "CartPole-v1"  # not really working with current per implementation
-ENV_NAME = "MountainCar-v0"
+ENV_NAME = "CartPole-v1"  # not really working with current per implementation
+# ENV_NAME = "MountainCar-v0"
+# ENV_NAME = "LunarLander-v3"
 DEVICE = torch.device("cuda" if torch.cuda.is_available() else "cpu")
 SEED = 42
 RENDER = False

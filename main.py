@@ -95,47 +95,47 @@ if __name__ == "__main__":
     agent_standard_ran = False
     agent_per_ran = False
 
-    # --- Experiment 1: Standard DQN ---
-    print("\n--- Running Standard DQN ---")
-    start_time = time.time()
-    agent_standard = DQNAgent(state_dim, action_dim, use_per=False)
-    rewards_standard = train(agent_standard, env, num_episodes=NUM_EPISODES)
-    end_time = time.time()
-    results["Standard DQN"] = rewards_standard
-    training_times["Standard DQN"] = end_time - start_time
-    print(f"Standard DQN Training Time: {training_times['Standard DQN']:.2f} seconds")
-    agent_standard.save_model(
-        filename="dqn_standard_agent"
-    )  # Save the standard DQN agent
-    agent_standard_ran = True
+    # # --- Experiment 1: Standard DQN ---
+    # print("\n--- Running Standard DQN ---")
+    # start_time = time.time()
+    # agent_standard = DQNAgent(state_dim, action_dim, use_per=False)
+    # rewards_standard = train(agent_standard, env, num_episodes=NUM_EPISODES)
+    # end_time = time.time()
+    # results["Standard DQN"] = rewards_standard
+    # training_times["Standard DQN"] = end_time - start_time
+    # print(f"Standard DQN Training Time: {training_times['Standard DQN']:.2f} seconds")
+    # agent_standard.save_model(
+    #     filename="dqn_standard_agent"
+    # )  # Save the standard DQN agent
+    # agent_standard_ran = True
 
-    # --- Experiment 2: PER DQN ---
-    print("\n--- Running PER DQN ---")
-    # Reset environment and seed for fair comparison if desired (or continue training in same env)
-    set_seed(SEED)
-    try:
-        env = gym.make(ENV_NAME)  # Recreate env or just reset
-    except TypeError:
-        env = gym.make(ENV_NAME, render_mode=None)
-    state, _ = env.reset()
+    # # --- Experiment 2: PER DQN ---
+    # print("\n--- Running PER DQN ---")
+    # # Reset environment and seed for fair comparison if desired (or continue training in same env)
+    # set_seed(SEED)
+    # try:
+    #     env = gym.make(ENV_NAME)  # Recreate env or just reset
+    # except TypeError:
+    #     env = gym.make(ENV_NAME, render_mode=None)
+    # state, _ = env.reset()
 
-    start_time = time.time()
-    # Make sure PER_BETA_FRAMES in config relates to total env steps expected
-    # Adjust beta_frames in agent init if needed, e.g., based on NUM_EPISODES * average steps
-    estimated_total_steps = NUM_EPISODES * 200  # Rough estimate for CartPole
-    agent_per = DQNAgent(state_dim, action_dim, use_per=True)
-    # Potentially adjust beta annealing steps here if needed based on estimate
-    # agent_per.buffer.beta_increment = (1.0 - PER_BETA_START) / estimated_total_steps
+    # start_time = time.time()
+    # # Make sure PER_BETA_FRAMES in config relates to total env steps expected
+    # # Adjust beta_frames in agent init if needed, e.g., based on NUM_EPISODES * average steps
+    # estimated_total_steps = NUM_EPISODES * 200  # Rough estimate for CartPole
+    # agent_per = DQNAgent(state_dim, action_dim, use_per=True)
+    # # Potentially adjust beta annealing steps here if needed based on estimate
+    # # agent_per.buffer.beta_increment = (1.0 - PER_BETA_START) / estimated_total_steps
 
-    rewards_per = train(agent_per, env, num_episodes=NUM_EPISODES)
-    end_time = time.time()
-    results["PER DQN"] = rewards_per
-    training_times["PER DQN"] = end_time - start_time
-    print(f"PER DQN Training Time: {training_times['PER DQN']:.2f} seconds")
-    agent_per.save_model(filename="dqn_per_agent")  # Save the PER DQN agent
-    agent_per_ran = True
+    # rewards_per = train(agent_per, env, num_episodes=NUM_EPISODES)
+    # end_time = time.time()
+    # results["PER DQN"] = rewards_per
+    # training_times["PER DQN"] = end_time - start_time
+    # print(f"PER DQN Training Time: {training_times['PER DQN']:.2f} seconds")
+    # agent_per.save_model(filename="dqn_per_agent")  # Save the PER DQN agent
+    # agent_per_ran = True
 
-    env.close()
+    # env.close()
 
     # --- Compare Results ---
     print("\n--- Comparison ---")
