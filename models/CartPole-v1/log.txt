@@ -1,0 +1,149 @@
+--- Running Standard DQN ---
+Starting training for 600 episodes on cpu...
+Hyperparameters:
++---------------------+-------------+
+|      Parameter      |    Value    |
++---------------------+-------------+
+|      ENV_NAME       | CartPole-v1 |
+|       DEVICE        |     cpu     |
+|        SEED         |     42      |
+|       RENDER        |    False    |
+|    NUM_EPISODES     |     600     |
+|    LOG_INTERVAL     |     20      |
+|    RENDER_DELAY     |    0.01     |
+|        GAMMA        |    0.99     |
+|     LR_STANDARD     |   0.0005    |
+|       LR_PER        |   0.00025   |
+| TARGET_UPDATE_FREQ  |     100     |
+|     BATCH_SIZE      |     64      |
+|   LEARNING_STARTS   |     500     |
+|    EPSILON_START    |     1.0     |
+|     EPSILON_END     |    0.01     |
+| EPSILON_DECAY_STEPS |    10000    |
+|   BUFFER_CAPACITY   |    50000    |
+|       USE_PER       |    True     |
+|      PER_ALPHA      |     0.6     |
+|   PER_BETA_START    |     0.4     |
+|   PER_BETA_FRAMES   |    10000    |
+|     PER_EPSILON     |    1e-05    |
++---------------------+-------------+
+------------------------------
+Using PER: False
+Episode 20/600 | Avg Reward (Last 20): 19.60 | Epsilon: 0.961 | Steps: 392
+Episode 40/600 | Avg Reward (Last 20): 22.40 | Epsilon: 0.917 | Steps: 840
+Episode 60/600 | Avg Reward (Last 20): 31.85 | Epsilon: 0.854 | Steps: 1477
+Episode 80/600 | Avg Reward (Last 20): 37.50 | Epsilon: 0.780 | Steps: 2227
+Episode 100/600 | Avg Reward (Last 20): 41.05 | Epsilon: 0.698 | Steps: 3048
+Episode 120/600 | Avg Reward (Last 20): 47.10 | Epsilon: 0.605 | Steps: 3990
+Episode 140/600 | Avg Reward (Last 20): 72.75 | Epsilon: 0.461 | Steps: 5445
+Episode 160/600 | Avg Reward (Last 20): 110.35 | Epsilon: 0.242 | Steps: 7652
+Episode 180/600 | Avg Reward (Last 20): 135.75 | Epsilon: 0.010 | Steps: 10367
+Episode 200/600 | Avg Reward (Last 20): 149.60 | Epsilon: 0.010 | Steps: 13359
+Episode 220/600 | Avg Reward (Last 20): 276.45 | Epsilon: 0.010 | Steps: 18888
+Episode 240/600 | Avg Reward (Last 20): 152.75 | Epsilon: 0.010 | Steps: 21943
+Episode 260/600 | Avg Reward (Last 20): 169.30 | Epsilon: 0.010 | Steps: 25329
+Episode 280/600 | Avg Reward (Last 20): 192.85 | Epsilon: 0.010 | Steps: 29186
+Episode 300/600 | Avg Reward (Last 20): 250.85 | Epsilon: 0.010 | Steps: 34203
+Episode 320/600 | Avg Reward (Last 20): 365.95 | Epsilon: 0.010 | Steps: 41522
+Episode 340/600 | Avg Reward (Last 20): 261.00 | Epsilon: 0.010 | Steps: 46742
+Episode 360/600 | Avg Reward (Last 20): 447.20 | Epsilon: 0.010 | Steps: 55686
+Episode 380/600 | Avg Reward (Last 20): 451.95 | Epsilon: 0.010 | Steps: 64725
+Episode 400/600 | Avg Reward (Last 20): 430.85 | Epsilon: 0.010 | Steps: 73342
+Episode 420/600 | Avg Reward (Last 20): 492.90 | Epsilon: 0.010 | Steps: 83200
+Episode 440/600 | Avg Reward (Last 20): 471.10 | Epsilon: 0.010 | Steps: 92622
+Episode 460/600 | Avg Reward (Last 20): 500.00 | Epsilon: 0.010 | Steps: 102622
+Episode 480/600 | Avg Reward (Last 20): 484.90 | Epsilon: 0.010 | Steps: 112320
+Episode 500/600 | Avg Reward (Last 20): 465.75 | Epsilon: 0.010 | Steps: 121635
+Episode 520/600 | Avg Reward (Last 20): 390.50 | Epsilon: 0.010 | Steps: 129445
+Episode 540/600 | Avg Reward (Last 20): 453.20 | Epsilon: 0.010 | Steps: 138509
+Episode 560/600 | Avg Reward (Last 20): 488.05 | Epsilon: 0.010 | Steps: 148270
+Episode 580/600 | Avg Reward (Last 20): 455.45 | Epsilon: 0.010 | Steps: 157379
+Episode 600/600 | Avg Reward (Last 20): 383.50 | Epsilon: 0.010 | Steps: 165049
+Training finished.
+Standard DQN Training Time: 76.59 seconds
+Model saved: models/CartPole-v1/20250508161321_dqn_standard_agent_policy.pth and models/CartPole-v1/20250508161321_dqn_standard_agent_target.pth
+
+--- Running PER DQN ---
+Starting training for 600 episodes on cpu...
+Hyperparameters:
++---------------------+-------------+
+|      Parameter      |    Value    |
++---------------------+-------------+
+|      ENV_NAME       | CartPole-v1 |
+|       DEVICE        |     cpu     |
+|        SEED         |     42      |
+|       RENDER        |    False    |
+|    NUM_EPISODES     |     600     |
+|    LOG_INTERVAL     |     20      |
+|    RENDER_DELAY     |    0.01     |
+|        GAMMA        |    0.99     |
+|     LR_STANDARD     |   0.0005    |
+|       LR_PER        |   0.00025   |
+| TARGET_UPDATE_FREQ  |     100     |
+|     BATCH_SIZE      |     64      |
+|   LEARNING_STARTS   |     500     |
+|    EPSILON_START    |     1.0     |
+|     EPSILON_END     |    0.01     |
+| EPSILON_DECAY_STEPS |    10000    |
+|   BUFFER_CAPACITY   |    50000    |
+|       USE_PER       |    True     |
+|      PER_ALPHA      |     0.6     |
+|   PER_BETA_START    |     0.4     |
+|   PER_BETA_FRAMES   |    10000    |
+|     PER_EPSILON     |    1e-05    |
++---------------------+-------------+
+------------------------------
+Using PER: True
+Episode 20/600 | Avg Reward (Last 20): 29.55 | Epsilon: 0.941 | Steps: 591
+Episode 40/600 | Avg Reward (Last 20): 26.70 | Epsilon: 0.889 | Steps: 1125
+Episode 60/600 | Avg Reward (Last 20): 33.45 | Epsilon: 0.822 | Steps: 1794
+Episode 80/600 | Avg Reward (Last 20): 39.65 | Epsilon: 0.744 | Steps: 2587
+Episode 100/600 | Avg Reward (Last 20): 71.25 | Epsilon: 0.603 | Steps: 4012
+Episode 120/600 | Avg Reward (Last 20): 159.10 | Epsilon: 0.288 | Steps: 7194
+Episode 140/600 | Avg Reward (Last 20): 248.40 | Epsilon: 0.010 | Steps: 12162
+Episode 160/600 | Avg Reward (Last 20): 346.75 | Epsilon: 0.010 | Steps: 19097
+Episode 180/600 | Avg Reward (Last 20): 242.40 | Epsilon: 0.010 | Steps: 23945
+Episode 200/600 | Avg Reward (Last 20): 188.65 | Epsilon: 0.010 | Steps: 27718
+Episode 220/600 | Avg Reward (Last 20): 191.45 | Epsilon: 0.010 | Steps: 31547
+Episode 240/600 | Avg Reward (Last 20): 211.60 | Epsilon: 0.010 | Steps: 35779
+Episode 260/600 | Avg Reward (Last 20): 217.90 | Epsilon: 0.010 | Steps: 40137
+Episode 280/600 | Avg Reward (Last 20): 283.90 | Epsilon: 0.010 | Steps: 45815
+Episode 300/600 | Avg Reward (Last 20): 227.90 | Epsilon: 0.010 | Steps: 50373
+Episode 320/600 | Avg Reward (Last 20): 270.15 | Epsilon: 0.010 | Steps: 55776
+Episode 340/600 | Avg Reward (Last 20): 500.00 | Epsilon: 0.010 | Steps: 65776
+Episode 360/600 | Avg Reward (Last 20): 463.05 | Epsilon: 0.010 | Steps: 75037
+Episode 380/600 | Avg Reward (Last 20): 464.40 | Epsilon: 0.010 | Steps: 84325
+Episode 400/600 | Avg Reward (Last 20): 430.40 | Epsilon: 0.010 | Steps: 92933
+Episode 420/600 | Avg Reward (Last 20): 434.25 | Epsilon: 0.010 | Steps: 101618
+Episode 440/600 | Avg Reward (Last 20): 448.05 | Epsilon: 0.010 | Steps: 110579
+Episode 460/600 | Avg Reward (Last 20): 365.85 | Epsilon: 0.010 | Steps: 117896
+Episode 480/600 | Avg Reward (Last 20): 392.25 | Epsilon: 0.010 | Steps: 125741
+Episode 500/600 | Avg Reward (Last 20): 500.00 | Epsilon: 0.010 | Steps: 135741
+Episode 520/600 | Avg Reward (Last 20): 500.00 | Epsilon: 0.010 | Steps: 145741
+Episode 540/600 | Avg Reward (Last 20): 497.05 | Epsilon: 0.010 | Steps: 155682
+Episode 560/600 | Avg Reward (Last 20): 457.60 | Epsilon: 0.010 | Steps: 164834
+Episode 580/600 | Avg Reward (Last 20): 500.00 | Epsilon: 0.010 | Steps: 174834
+Episode 600/600 | Avg Reward (Last 20): 500.00 | Epsilon: 0.010 | Steps: 184834
+Training finished.
+PER DQN Training Time: 365.49 seconds
+Model saved: models/CartPole-v1/20250508161927_dqn_per_agent_policy.pth and models/CartPole-v1/20250508161927_dqn_per_agent_target.pth
+
+--- Comparison ---
+Training Time (Standard): 76.59s
+Training Time (PER):      365.49s
+2025-05-08 16:20:00.356 Python[87700:2819836] The class 'NSSavePanel' overrides the method identifier.  This method is implemented by class 'NSWindow'
+
+--- Loading and Rendering Trained Agent ---
+Found policy files: ['models/CartPole-v1/20250508161321_dqn_standard_agent_policy.pth']
+Found target files: ['models/CartPole-v1/20250508161321_dqn_standard_agent_target.pth']
+Model loaded: models/CartPole-v1/20250508161321_dqn_standard_agent_policy.pth and models/CartPole-v1/20250508161321_dqn_standard_agent_target.pth
+Rendering Episode 1
+Episode 1 finished with reward: 104.0
+Rendering Episode 2
+Episode 2 finished with reward: 100.0
+Rendering Episode 3
+Episode 3 finished with reward: 101.0
+Rendering Episode 4
+Episode 4 finished with reward: 100.0
+Rendering Episode 5
+Episode 5 finished with reward: 97.0
