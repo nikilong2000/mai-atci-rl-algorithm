@@ -171,7 +171,7 @@ if __name__ == "__main__":
     loaded_agent.load_model(filename=agent_to_load_filename)
 
     # Set epsilon to a small value for greedy action selection during evaluation
-    loaded_agent.epsilon = 0.01  # Or 0 for purely greedy
+    loaded_agent.epsilon = 0  # 0 for purely greedy
 
     num_render_episodes = 5
     for episode in range(num_render_episodes):
