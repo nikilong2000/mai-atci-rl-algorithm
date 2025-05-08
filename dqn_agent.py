@@ -15,7 +15,8 @@ from config import (
     ENV_NAME,
     DEVICE,
     GAMMA,
-    LR,
+    LR_STANDARD,
+    LR_PER,
     TARGET_UPDATE_FREQ,
     BATCH_SIZE,
     BUFFER_CAPACITY,
@@ -41,11 +42,9 @@ class DQNAgent:
         self.target_network.load_state_dict(self.q_network.state_dict())
         self.target_network.eval()  # Target network is only for inference
 
-        # Optimizer
-        self.optimizer = optim.Adam(self.q_network.parameters(), lr=LR)
-
         # Replay Buffer
         if self.use_per:
+            self.optimizer = optim.Adam(self.q_network.parameters(), lr=LR_PER)
             self.buffer = PrioritizedReplayBuffer(
                 BUFFER_CAPACITY,
                 alpha=PER_ALPHA,
@@ -53,6 +52,7 @@ class DQNAgent:
                 beta_frames=PER_BETA_FRAMES,
             )  # Adjust beta_frames based on learning steps
         else:
+            self.optimizer = optim.Adam(self.q_network.parameters(), lr=LR_STANDARD)
             self.buffer = ReplayBuffer(BUFFER_CAPACITY)
 
         # Epsilon-greedy strategy parameters
