@@ -44,7 +44,7 @@ def train(agent, env, num_episodes=NUM_EPISODES):
         episode_reward = 0
         steps_in_episode = 0
 
-        for step in range(MAX_STEPS_PER_EPISODE):
+        for step in range(env.spec.max_episode_steps):
             action = agent.select_action(state)
             next_state, reward, terminated, truncated, _ = env.step(action)
             done = terminated or truncated

@@ -2,15 +2,15 @@
 import torch
 
 # --- General ---
-ENV_NAME = "CartPole-v1"  # not really working with current per implementation
+# ENV_NAME = "CartPole-v1"  # not really working with current per implementation
 # ENV_NAME = "MountainCar-v0"
-# ENV_NAME = "LunarLander-v3"
+ENV_NAME = "LunarLander-v3"
 DEVICE = torch.device("cuda" if torch.cuda.is_available() else "cpu")
 SEED = 42
 RENDER = False
 # MountainCar often requires more episodes
 NUM_EPISODES = 5000  # INCREASED episodes (adjust as needed)
-MAX_STEPS_PER_EPISODE = 200  # Default for MountainCar-v0 is 200, usually no need to set explicitly unless overriding
+# MAX_STEPS_PER_EPISODE = 200  # Default for MountainCar-v0 is 200, usually no need to set explicitly unless overriding
 LOG_INTERVAL = 50  # ADJUSTED log interval
 
 ### WORKING SET
