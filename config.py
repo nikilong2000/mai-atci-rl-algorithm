@@ -16,7 +16,6 @@ import torch
 # LR_PER = 2.5e-4  # PER might benefit from a slightly lower LR than standard
 # TARGET_UPDATE_FREQ = 100  # Update target net more frequently for faster learning
 # BATCH_SIZE = 64
-# LEARNING_STARTS = 500  # Start learning earlier, after ~ a few episodes
 # EPSILON_START = 1.0
 # EPSILON_END = 0.01
 # EPSILON_DECAY_STEPS = (
@@ -35,37 +34,7 @@ import torch
 # PER_EPSILON = 1e-5  # Small constant for priority calculation
 
 
-# # # === MountainCar-v0 ===
-# ENV_NAME = "MountainCar-v0"
-# DEVICE = torch.device("cuda" if torch.cuda.is_available() else "cpu")
-# SEED = 42
-# RENDER = False
-# NUM_EPISODES = 5000  # INCREASED episodes (adjust as needed)
-# LOG_INTERVAL = 50  # ADJUSTED log interval
-
-# # --- DQN Agent ---
-# GAMMA = 0.99
-# LR_STANDARD = 5e-4  # Keep decreased LR
-# LR_PER = 2.5e-4  # Keep decreased LR
-# TARGET_UPDATE_FREQ = 500  # Keep increased Target Update Freq
-# BATCH_SIZE = 64
-# LEARNING_STARTS = 1000
-# EPSILON_START = 1.0
-# EPSILON_END = 0.01  # *** INCREASED Final Epsilon ***
-# EPSILON_DECAY_STEPS = 200000  # *** INCREASED Decay Steps (Slower Decay) ***
-
-# # --- Replay Buffer ---
-# BUFFER_CAPACITY = 100000
-
-# # --- Prioritized Experience Replay (PER) ---
-# USE_PER = True  # Or False
-# PER_ALPHA = 0.6  # Aggressiveness of prioritisation 0.6 is common value
-# PER_BETA_START = 0.4
-# PER_BETA_FRAMES = 200000  # *** Match Epsilon Decay ***
-# PER_EPSILON = 1e-5
-
-
-# # === MountainCar-v0 new ===
+# # === MountainCar-v0 ===
 ENV_NAME = "MountainCar-v0"
 DEVICE = torch.device("cuda" if torch.cuda.is_available() else "cpu")
 SEED = 42
@@ -79,7 +48,6 @@ LR_STANDARD = 5e-4  # Learning rate for standard DQN
 LR_PER = 2.5e-4  # Potentially smaller LR for PER for stability
 TARGET_UPDATE_FREQ = 1000  # Update target network less frequently for stability
 BATCH_SIZE = 64
-LEARNING_STARTS = 2000  # Start learning after ~10 episodes (200 steps/ep default)
 EPSILON_START = 1.0
 EPSILON_END = 0.01  # Higher final epsilon for sustained exploration
 EPSILON_DECAY_STEPS = 500000  # Slower epsilon decay over a larger portion of training
@@ -110,7 +78,6 @@ PER_EPSILON = 1e-5
 # LR_PER = 1e-4  # Keep decreased LR
 # TARGET_UPDATE_FREQ = 500  # Keep increased Target Update Freq
 # BATCH_SIZE = 64
-# LEARNING_STARTS = 5000  # 5 x max steps per episode (1000)
 # EPSILON_START = 1.0
 # EPSILON_END = 0.01  # *** INCREASED Final Epsilon ***
 # EPSILON_DECAY_STEPS = 200000  # *** INCREASED Decay Steps (Slower Decay) ***
