@@ -1,14 +1,13 @@
-import gymnasium as gym
 import torch
-import numpy as np
 import time
 import random
-
+import config
+import gymnasium as gym
+import numpy as np
 from dqn_agent import DQNAgent
 from config import *
 from utils import plot_rewards
 from tabulate import tabulate
-import config
 
 
 def set_seed(seed):
@@ -21,18 +20,15 @@ def train(agent, env, num_episodes=NUM_EPISODES):
     episode_rewards = []
     total_steps = 0
     print(f"Starting training for {num_episodes} episodes on {DEVICE}...")
-    try:
 
-        hyperparams = []
-        for key, value in vars(config).items():
-            if not key.startswith("__") and not isinstance(value, type(config)):
-                hyperparams.append([key, value])
-        print("Hyperparameters:")
-        print(tabulate(hyperparams, headers=["Parameter", "Value"], tablefmt="pretty"))
-        print("-" * 30)
-    except ImportError:
-        print("Tabulate library not found. Skipping hyperparameter printing.")
-        print("Install it with: pip install tabulate")
+    hyperparams = []
+    for key, value in vars(config).items():
+        if not key.startswith("__") and not isinstance(value, type(config)):
+            hyperparams.append([key, value])
+    print("Hyperparameters:")
+    print(tabulate(hyperparams, headers=["Parameter", "Value"], tablefmt="pretty"))
+    print("-" * 30)
+
     print(f"Using PER: {agent.use_per}")
 
     for episode in range(1, num_episodes + 1):
@@ -40,7 +36,7 @@ def train(agent, env, num_episodes=NUM_EPISODES):
         episode_reward = 0
         steps_in_episode = 0
 
-        for step in range(env.spec.max_episode_steps):
+        for _ in range(env.spec.max_episode_steps):
             action = agent.select_action(state)
             next_state, reward, terminated, truncated, _ = env.step(action)
             done = terminated or truncated
@@ -65,7 +61,7 @@ def train(agent, env, num_episodes=NUM_EPISODES):
                 f"Episode {episode}/{num_episodes} | Avg Reward (Last {LOG_INTERVAL}): {avg_reward:.2f} | Epsilon: {agent.epsilon:.3f} | Steps: {total_steps}"
             )
 
-    print("Training finished.")
+    print("Training finished")
     return episode_rewards
 
 
@@ -86,7 +82,7 @@ if __name__ == "__main__":
     agent_standard_ran = False
     agent_per_ran = False
 
-    # --- Experiment 1: Standard DQN ---
+    # --- Standard DQN ---
     print("\n--- Running Standard DQN ---")
     start_time = time.time()
     agent_standard = DQNAgent(state_dim, action_dim, use_per=False)
@@ -98,7 +94,7 @@ if __name__ == "__main__":
     agent_standard.save_model(filename="dqn_standard_agent")
     agent_standard_ran = True
 
-    # --- Experiment 2: PER DQN ---
+    # --- PER DQN ---
     print("\n--- Running PER DQN ---")
     set_seed(SEED)
     try:

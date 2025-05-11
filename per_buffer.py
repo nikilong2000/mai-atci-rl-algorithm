@@ -1,6 +1,6 @@
 import random
-import numpy as np
 import torch
+import numpy as np
 from config import DEVICE, PER_EPSILON, PER_ALPHA, PER_BETA_START, PER_BETA_FRAMES
 
 
@@ -86,7 +86,7 @@ class PrioritizedReplayBuffer:
         next_state = np.array(next_state, dtype=np.float32)
         data = (state, action, reward, next_state, done)
 
-        priority = self.max_priority  # Use max priority for new samples
+        priority = self.max_priority  # max priority for new samples
         self.tree.add(priority, data)
 
     def sample(self, batch_size):
@@ -107,9 +107,7 @@ class PrioritizedReplayBuffer:
                 s_retry = random.uniform(0, self.tree.total())
                 (idx, p, data) = self.tree.get(s_retry)
                 if data == 0:
-                    print(
-                        f"Warning: Could not find valid sample even after retry. Buffer size: {self.tree.n_entries}"
-                    )
+                    print(f"No valid sample. Buffer size: {self.tree.n_entries}")
                     continue
 
             priorities.append(p)
@@ -121,7 +119,7 @@ class PrioritizedReplayBuffer:
         sampling_probabilities = np.maximum(sampling_probabilities, 1e-8)
 
         is_weights = np.power(self.tree.n_entries * sampling_probabilities, -self.beta)
-        is_weights /= is_weights.max()  # Normalize weights
+        is_weights /= is_weights.max()
 
         states, actions, rewards, next_states, dones = zip(*batch_data)
         states = torch.tensor(np.array(states), dtype=torch.float32).to(DEVICE)

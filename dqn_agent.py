@@ -1,12 +1,10 @@
 import torch
-import torch.nn as nn
-import torch.optim as optim
-import torch.nn.functional as F
 import random
 import os
 import datetime
 import glob
-
+import torch.optim as optim
+import torch.nn.functional as F
 from network import QNetwork
 from replay_buffer import ReplayBuffer
 from per_buffer import PrioritizedReplayBuffer
