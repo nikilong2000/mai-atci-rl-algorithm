@@ -14,6 +14,8 @@ atci_rl_algorithm/
 
 # How to Run
 
+Please first create a virtual environment with Python version `3.12.1` and install the required libraries via `pip install -r requirements.txt`.
+
 ## Training Agents
 
 Executing `python main.py` will start the training process for different Deep Q-Network (DQN) agent configurations. By default, it trains:
